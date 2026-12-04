@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration</title>
+    <link rel="stylesheet" href="/style.css">
+    <script src="/app.js" defer></script>
+</head>
+<body>
+<header class="top">
+    <div>
+        <p class="eyebrow">EVENT MANAGEMENT</p>
+        <h1>Events Dashboard</h1>
+        <p class="subtitle">Create, update and manage your events.</p>
+    </div>
+    <div class="count-card"><span>Total events</span><strong id="eventCount">0</strong></div>
+</header>
+
+<main>
+    <section class="panel">
+        <h2 id="formTitle">Add an event</h2>
+        <form id="eventForm">
+            <label for="title">Event title</label>
+            <input id="title" name="title" type="text" placeholder="e.g. Java Workshop" required>
+            <label for="location">Location</label>
+            <input id="location" name="location" type="text" placeholder="e.g. Almaty" required>
+            <div class="actions">
+                <button type="submit" id="saveButton">Add event</button>
+                <button type="button" id="cancelButton" class="secondary" hidden>Cancel edit</button>
+            </div>
+        </form>
+        <p id="status" role="status"></p>
+    </section>
+
+    <section class="panel">
+        <div class="section-heading">
+            <h2>All events</h2>
+            <button id="refreshButton" class="secondary" type="button">Refresh</button>
+        </div>
+        <div id="eventList" class="event-list"><p>Loading events...</p></div>
+    </section>
+
+    <section class="panel">
+        <h2>Events by location</h2>
+        <ul id="locationStats" class="stats"></ul>
+    </section>
+</main>
+<footer>Event Registration • Frontend + Spring Boot + PostgreSQL</footer>
+</body>
+</html>
